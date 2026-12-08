@@ -94,18 +94,3 @@ php artisan test
 
 ---
 
-## Deploy ke Railway / Render (Docker)
-
-Repository ini sudah dilengkapi `Dockerfile`, `.dockerignore`, dan `docker/start.sh`.
-
-1. Push repository ke GitHub (`main` branch).
-2. Buat service baru di **Railway** atau **Render** dengan runtime **Docker**.
-3. Tambahkan service database (**MySQL** atau **PostgreSQL**) dan set Environment Variables:
-   - `APP_ENV=production`
-   - `APP_DEBUG=false`
-   - `APP_KEY=` *(isi hasil `php artisan key:generate --show`)*
-   - `APP_URL=https://<domain-anda>`
-   - `DB_CONNECTION=mysql` *(atau `pgsql`)*
-   - `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`
-   - `RUN_MIGRATIONS=true`
-   - `RUN_SEED=true` *(ubah menjadi `false` setelah deploy pertama selesai)*
