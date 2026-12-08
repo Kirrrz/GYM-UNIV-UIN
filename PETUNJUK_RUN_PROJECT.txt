@@ -1,0 +1,50 @@
+PETUNJUK MENJALANKAN PROJECT (SMH GYM CENTER)
+
+A. MENJALANKAN DI LOKAL
+1. Masuk ke folder project:
+   cd GYM_UIN_DEPLOY
+2. Copy file .env.example menjadi .env:
+   - Linux/macOS : cp .env.example .env
+   - Windows PS  : Copy-Item .env.example .env
+3. Install dependency & generate key:
+   composer install
+   npm install
+   php artisan key:generate
+4. Buat database MySQL dengan nama:
+   gym_kampus
+   Pastikan konfigurasi DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME, DB_PASSWORD di .env sudah sesuai.
+5. Jalankan migrasi, seeder, dan link storage (untuk upload bukti bayar):
+   php artisan migrate --seed
+   php artisan storage:link
+6. Build aset frontend (Vite) dan jalankan server:
+   npm run build
+   php artisan serve
+7. Akses aplikasi di browser:
+   http://127.0.0.1:8000
+
+B. MENJALANKAN PENGUJIAN OTOMATIS
+   php artisan test
+
+C. AKUN DEFAULT DARI SEEDER
+- Admin:
+  Email    : admin@gym.test
+  Password : password
+- Member / User Demo:
+  Email    : user@gym.test
+  Password : password
+
+D. DEPLOY (RAILWAY / RENDER VIA DOCKER)
+1. Push project ini ke GitHub.
+2. Pilih deploy menggunakan Dockerfile yang sudah tersedia.
+3. Set environment variables:
+   APP_ENV=production
+   APP_DEBUG=false
+   APP_KEY=<generate dengan: php artisan key:generate --show>
+   APP_URL=https://<domain-deploy-anda>
+   DB_CONNECTION=mysql (atau pgsql) + kredensial database
+   RUN_MIGRATIONS=true
+   RUN_SEED=true (ubah ke false setelah deploy pertama berhasil)
+
+Catatan:
+- Tema default aplikasi adalah Obsidian Dark & Gold Luxury dengan tombol switch Dark/Light di navbar.
+- Folder vendor, node_modules, public/build, dan file .env diabaikan oleh .gitignore.
